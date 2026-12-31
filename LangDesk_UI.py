@@ -2,7 +2,7 @@ import streamlit as st
 from LangDesk_backend import chatbot
 from langchain_core.messages import HumanMessage,AIMessageChunk
 import uuid
-
+from LangDesk_backend import retreive_all_threads
 
 #**********************************************utility functions****************************************************
 
@@ -36,7 +36,7 @@ if 'thread_id' not in st.session_state :
     st.session_state['thread_id']=generate_thread_id()
 
 if 'chat_threads' not in st.session_state :
-    st.session_state['chat_threads'] = []
+    st.session_state['chat_threads'] = retreive_all_threads()
     add_thread(st.session_state['thread_id'])
 
 
@@ -49,7 +49,7 @@ if st.sidebar.button('New Chat') :       # when we click on button the if condti
 
 st.sidebar.header('My Conversations')
 
-for thread_id in st.session_state['chat_threads']:
+for thread_id in st.session_state['chat_threads'][::-1]:
   if st.sidebar.button(str(thread_id)):   #button expects string so converted ,if  button is clicked then load all the conversations and show the corresponding conversation to that thread_id
      st.session_state['thread_id']=thread_id
      messages=load_conversation(thread_id); 
